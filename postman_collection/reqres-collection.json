@@ -1,0 +1,1036 @@
+{
+	"info": {
+		"_postman_id": "ea810941-46a7-47cc-bf92-27fb5601df32",
+		"name": "ReqResCollectionTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13977097"
+	},
+	"item": [
+		{
+			"name": "getMethods",
+			"item": [
+				{
+					"name": "Get all users",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"value of total\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    var jsonHeader=pm.response.headers.all();",
+									"    console.log(jsonData);",
+									"    console.log(jsonHeader);",
+									"",
+									"    pm.expect(jsonData.total).to.eql(12);",
+									"});",
+									"pm.test(\"Body contains string\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"george.bluth@reqres.in\");",
+									"});",
+									"",
+									"pm.test(\"count of data array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.length).to.eql(6);",
+									"});",
+									"",
+									"pm.test(\"Your test name\", function () {",
+									"    var jsonData = pm.response.json();",
+									"var actual = jsonData.data[4].last_name;",
+									"    pm.expect(actual).to.eql(\"morris\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Test to get all users details\");",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/users",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all users pagewise",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"count no. of records\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.length).to.eql(6);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Display the users list pagewise\")"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/users?page=2",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get single user info by id",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"get a single user details by id\")"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Content-Type is present\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"});",
+									"",
+									"",
+									"var schema = {",
+									"  \"first_name\": {",
+									"    \"type\": \"boolean\"",
+									"  }",
+									"};",
+									"",
+									"var data1 = [true, false];",
+									"var data2 = [true, 123];",
+									"",
+									"pm.test('Schema is valid', function() {",
+									"  pm.expect(tv4.validate(data1, schema)).to.be.true;",
+									"  pm.expect(tv4.validate(data2, schema)).to.be.true;",
+									"});",
+									"",
+									"pm.test(\"Body matches string\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"josephstein\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/users/3",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get List of Resources",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"list of unknown resources\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/unknown",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"unknown"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get Single Resource",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"get the single resource\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/unknown/3",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"unknown",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get Single invalid Resource",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"get the single resource and check it is invalid\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"pm.test(\"Body is correct\", function () {",
+									"    pm.response.to.have.body(\"{}\");",
+									"});",
+									"});",
+									"pm.test(\"Content-Type is present\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"});",
+									"",
+									"",
+									"pm.variables.get(\"variable_key\");pm.test(\"check header key\", function () {",
+									"var jsonHeader = pm.response.headers.all();",
+									"",
+									"console.log(jsonHeader);",
+									"console.log(jsonHeader[3].value);",
+									"",
+									"pm.expect(jsonHeader[3].value).to.eql(\"keep-alive\");",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/users/45",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"45"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Explicit Delayed response test",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Test to validate the response delay for getting users details\");",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Response time is less than 200ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.above(330);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/users?delay=4",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users"
+							],
+							"query": [
+								{
+									"key": "delay",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"console.log(\"List of Get methods\")"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "PostMethods",
+			"item": [
+				{
+					"name": "create new user",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Add new user\");",
+									"",
+									"pm.globals.set(\"name1\", \"Martin\");",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"",
+									"",
+									"pm.test(\"validate creation\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.name).to.eql(",
+									"pm.globals.get(\"name1\"))",
+									"});",
+									"",
+									"",
+									"var names=pm.globals.get(\"name1\");",
+									"pm.test(\"validate clearance of global variable\", function () {",
+									"    console.log(names);",
+									"",
+									"pm.globals.unset(\"name1\");",
+									"",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"name": "Content-Type",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Martin\",\r\n    \"job\": \"Architect\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/users",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register new user",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Register user\")"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var schema= {",
+									"    \"$schema\": \"https://json-schema.org/draft/2019-09/schema\",",
+									"    \"$id\": \"http://example.com/example.json\",",
+									"    \"title\": \"Root Schema\",",
+									"    \"description\": \"The root schema is the schema that comprises the entire JSON document.\",",
+									"    \"type\": \"object\",",
+									"    \"default\": {},",
+									"    \"required\": [",
+									"        \"data\",",
+									"        \"support\"",
+									"    ],",
+									"    \"properties\": {",
+									"        \"data\": {",
+									"            \"title\": \"The data Schema\",",
+									"            \"description\": \"An explanation about the purpose of this instance.\",",
+									"            \"type\": \"object\",",
+									"            \"default\": {},",
+									"            \"required\": [",
+									"                \"id\",",
+									"                \"email\",",
+									"                \"first_name\",",
+									"                \"last_name\",",
+									"                \"avatar\"",
+									"            ],",
+									"            \"properties\": {",
+									"                \"id\": {",
+									"                    \"title\": \"The id Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"integer\",",
+									"                    \"default\": 0,",
+									"                    \"examples\": [",
+									"                        2",
+									"                    ]",
+									"                },",
+									"                \"email\": {",
+									"                    \"title\": \"The email Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"string\",",
+									"                    \"default\": \"\",",
+									"                    \"examples\": [",
+									"                        \"janet.weaver@reqres.in\"",
+									"                    ]",
+									"                },",
+									"                \"first_name\": {",
+									"                    \"title\": \"The first_name Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"string\",",
+									"                    \"default\": \"\",",
+									"                    \"examples\": [",
+									"                        \"Janet\"",
+									"                    ]",
+									"                },",
+									"                \"last_name\": {",
+									"                    \"title\": \"The last_name Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"string\",",
+									"                    \"default\": \"\",",
+									"                    \"examples\": [",
+									"                        \"Weaver\"",
+									"                    ]",
+									"                },",
+									"                \"avatar\": {",
+									"                    \"title\": \"The avatar Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"string\",",
+									"                    \"default\": \"\",",
+									"                    \"examples\": [",
+									"                        \"https://reqres.in/img/faces/2-image.jpg\"",
+									"                    ]",
+									"                }",
+									"            },",
+									"            \"examples\": [{",
+									"                \"id\": 2,",
+									"                \"email\": \"janet.weaver@reqres.in\",",
+									"                \"first_name\": \"Janet\",",
+									"                \"last_name\": \"Weaver\",",
+									"                \"avatar\": \"https://reqres.in/img/faces/2-image.jpg\"",
+									"            }]",
+									"        },",
+									"        \"support\": {",
+									"            \"title\": \"The support Schema\",",
+									"            \"description\": \"An explanation about the purpose of this instance.\",",
+									"            \"type\": \"object\",",
+									"            \"default\": {},",
+									"            \"required\": [",
+									"                \"url\",",
+									"                \"text\"",
+									"            ],",
+									"            \"properties\": {",
+									"                \"url\": {",
+									"                    \"title\": \"The url Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"string\",",
+									"                    \"default\": \"\",",
+									"                    \"examples\": [",
+									"                        \"https://reqres.in/#support-heading\"",
+									"                    ]",
+									"                },",
+									"                \"text\": {",
+									"                    \"title\": \"The text Schema\",",
+									"                    \"description\": \"An explanation about the purpose of this instance.\",",
+									"                    \"type\": \"string\",",
+									"                    \"default\": \"\",",
+									"                    \"examples\": [",
+									"                        \"To keep ReqRes free, contributions towards server costs are appreciated!\"",
+									"                    ]",
+									"                }",
+									"            },",
+									"            \"examples\": [{",
+									"                \"url\": \"https://reqres.in/#support-heading\",",
+									"                \"text\": \"To keep ReqRes free, contributions towards server costs are appreciated!\"",
+									"            }]",
+									"        }",
+									"    },",
+									"    \"examples\": [{",
+									"        \"data\": {",
+									"            \"id\": 2,",
+									"            \"email\": \"janet.weaver@reqres.in\",",
+									"            \"first_name\": \"Janet\",",
+									"            \"last_name\": \"Weaver\",",
+									"            \"avatar\": \"https://reqres.in/img/faces/2-image.jpg\"",
+									"        },",
+									"        \"support\": {",
+									"            \"url\": \"https://reqres.in/#support-heading\",",
+									"            \"text\": \"To keep ReqRes free, contributions towards server costs are appreciated!\"",
+									"        }",
+									"    }]",
+									"}",
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([201,200]);",
+									"});",
+									"//var schema = {",
+									" //   \"items\": {",
+									"  //  \"id\": 4,",
+									"  //  \"token\": \"QpwL5tke4Pnpja7X4\"",
+									"  //  }",
+									"//};",
+									"",
+									" //var data1 = [true, false];",
+									"// var data2 = [true, 123];",
+									"",
+									"pm.test('Schema is valid', function () {",
+									"  var result = tv4.validateresult(pm.response.json(), schema);",
+									"",
+									"    if(result.valid)",
+									"{",
+									"    console.log(result);",
+									"}",
+									"   pm.expect(result.valid).to.be.true;",
+									"});",
+									"pm.test(\"Response time is less than 300ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(300);",
+									"})",
+									"",
+									"var schema = {",
+									"    \"items\": {",
+									"        \"type\": \"boolean\"",
+									"    }",
+									"};",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"name": "Content-Type",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"eve.holt@reqres.in\",\r\n    \"password\": \"sdsd\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/register",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid registration",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"invalid user registration\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"insufficient data to register\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error).to.eql(\"Missing password\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"name": "Content-Type",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"sydney@fife\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/register",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Valid user login",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Valid login\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Body is correct\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.response.to.have.body(jsonData);",
+									"});",
+									"pm.test(\"Status code name has string\", function () {",
+									"    pm.response.to.have.status(\"OK\");",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 200ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.above(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"name": "Content-Type",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"eve.holt@reqres.in\",\r\n    \"password\": \"cityslicka\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid credential",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Invalid login\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Body is correct\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.response.to.have.body(jsonData);",
+									"});",
+									"pm.test(\"Status code name has string\", function () {",
+									"    pm.response.to.have.status(\"Bad Request\");",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 200ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.above(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"name": "Content-Type",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"peter@klaven\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"var string=\"Post\"",
+							"console.log(\"Here you go with '\"+string+\"' methods\")"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "PUT methods",
+			"item": [
+				{
+					"name": "update user",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"update user by id\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful PUT request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([201,200]);",
+									"});",
+									"",
+									"pm.test(\"Your test name\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.job).to.eql(\"Senior Lead\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"name": "Content-Type",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"morpheus\",\r\n    \"job\": \"Senior Lead\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/users/2",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "deleteMethods",
+			"item": [
+				{
+					"name": "Delete user",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Delete user by id\");"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful DELETE request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400,204]);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Status code name has string\", function () {",
+									"    pm.response.to.have.status(\"No Content\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/api/users/2",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "value",
+				"value": "reqres-free-v1",
+				"type": "string"
+			},
+			{
+				"key": "key",
+				"value": "x-api-key",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
